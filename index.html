@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -22,7 +21,7 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -33,7 +32,7 @@
       <a href="#home" class="nav-brand">
         <span class="brand-icon">∑</span>
         <div class="brand-text">
-          <span class="brand-name">Newton</span>
+          <span class="brand-name">@Newton</span>
           <span class="brand-sub">Coaching Centre</span>
         </div>
       </a>
@@ -41,7 +40,7 @@
         <a href="#home" class="nav-link active">Home</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#courses" class="nav-link">Courses</a>
-        <a href="#teachers" class="nav-link">Director</a>
+        <a href="#teachers" class="nav-link">Faculty</a>
         <a href="#timings" class="nav-link">Batches</a>
         <a href="#gallery" class="nav-link">Gallery</a>
         <a href="#contact" class="nav-link">Contact</a>
@@ -61,12 +60,16 @@
     <div class="hero-bg-pattern"></div>
     <div class="hero-particles" id="particles"></div>
     <div class="hero-content">
+      <div class="hero-badge" style="background: rgba(37, 211, 102, 0.15); border-color: rgba(37, 211, 102, 0.4); margin-bottom: 0.8rem; animation: pulse 2s infinite;">
+        <span class="badge-dot" style="background: #25d366; box-shadow: 0 0 8px #25d366;"></span>
+        <strong style="color: #25d366; letter-spacing: 1px;">ADMISSION OPEN 2026-27</strong>
+      </div>
       <div class="hero-badge">
         <span class="badge-dot"></span>
         Since 2009 · Dhaka, East Champaran
       </div>
       <h1 class="hero-title">
-        <span class="title-line">Newton</span>
+        <span class="title-line">@Newton</span>
         <span class="title-line accent">Coaching Centre</span>
       </h1>
       <p class="hero-tagline">Wizard of Mathematics in Dhaka</p>
@@ -141,7 +144,7 @@
       <div class="about-grid">
         <div class="about-visual">
           <div class="about-img-wrap">
-            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80" alt="Classroom at Newton Coaching Centre" loading="lazy" />
+            <img src="images/8.jpg" alt="Classroom at Newton Coaching Centre" loading="lazy" />
             <div class="about-img-badge">
               <span class="badge-year">2009</span>
               <span class="badge-label">Est.</span>
@@ -200,6 +203,27 @@
     </div>
   </section>
 
+  <!-- ══════════════════════ EXAMSAAS BANNER ══════════════════════ -->
+
+  <section class="examsaas-banner" id="examsaas">
+    <div class="container">
+      <div class="es-card">
+        <div class="es-content">
+          <div class="es-tag">Digital Assessment Partner</div>
+          <h2 class="es-title">Monthly Online Exams powered by <span>ExamSaaS</span></h2>
+          <p class="es-desc">We evaluate our students through regular monthly tests on the enterprise-grade ExamSaaS platform. Get detailed performance analytics, track your growth, and prepare for competitive exams on a state-of-the-art interface.</p>
+          <a href="https://examsaas.in/" target="_blank" class="es-btn">Explore ExamSaaS <i class="fas fa-external-link-alt"></i></a>
+        </div>
+        <div class="es-visual">
+          <div class="es-mockup">
+            <i class="fas fa-laptop-code"></i>
+            <div class="es-pulse"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ══════════════════════ COURSES ══════════════════════ -->
 
   <section class="courses" id="courses">
@@ -211,7 +235,6 @@
       </div>
       <div class="courses-grid">
 
-```
     <div class="course-card">
       <div class="course-icon-wrap" style="--c:#f59e0b">
         <i class="fas fa-school"></i>
@@ -272,7 +295,6 @@
 
   </div>
 </div>
-```
 
   </section>
 
@@ -281,14 +303,70 @@
   <section class="teachers" id="teachers">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Meet the Mind Behind It All</span>
-        <h2 class="section-title">Our Director</h2>
+        <span class="section-tag">Meet Our Expert Team</span>
+        <h2 class="section-title">Our Faculty</h2>
         <p class="section-sub">Guided by an engineer, driven by the love of teaching</p>
       </div>
+      <style>
+        .faculty-card {
+          background: white;
+          padding: 2rem 1.5rem;
+          border-radius: 20px;
+          box-shadow: var(--shadow-sm);
+          text-align: center;
+          border: 1px solid var(--border);
+          transition: var(--transition);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        .faculty-card:hover {
+          transform: translateY(-8px);
+          box-shadow: var(--shadow-md);
+          border-color: var(--gold);
+        }
+        .faculty-img-wrap {
+          width: 130px;
+          height: 130px;
+          border-radius: 50%;
+          overflow: hidden;
+          margin-bottom: 1.5rem;
+          border: 4px solid var(--gold-pale);
+          box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+          background: var(--navy-light);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+        .faculty-img-wrap img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center top;
+        }
+        .faculty-img-wrap i {
+          font-size: 2.5rem;
+          color: var(--gold);
+        }
+        .faculty-name {
+          font-family: var(--font-head);
+          color: var(--navy);
+          font-size: 1.35rem;
+          font-weight: 700;
+          margin-bottom: 0.5rem;
+        }
+        .faculty-desc {
+          color: var(--text-muted);
+          font-size: 0.9rem;
+          line-height: 1.5;
+          margin: 0;
+        }
+      </style>
       <div class="teacher-spotlight">
         <div class="teacher-img-col">
           <div class="teacher-img-wrap">
-            <img src="https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?w=500&q=80" alt="Er. Surendra Kumar – Director" loading="lazy" />
+            <img src="images/9.jpg" alt="Er. Surendra Kumar – Director" loading="lazy" />
             <div class="teacher-badge-wrap">
               <span class="teacher-badge">Director & Founder</span>
             </div>
@@ -328,6 +406,53 @@
           </div>
         </div>
       </div>
+
+      <div class="other-faculty" style="margin-top: 4rem;">
+        <h3 style="text-align: center; margin-bottom: 2.5rem; font-family: var(--font-heading); color: var(--text-dark); font-size: 2rem;">Our Expert Teachers</h3>
+        <div class="faculty-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem;">
+          
+          <div class="faculty-card">
+            <div class="faculty-img-wrap">
+               <img src="images/rajesh.jpg" alt="Rajesh Kumar" loading="lazy">
+            </div>
+            <h4 class="faculty-name">Rajesh Kumar</h4>
+            <p class="faculty-desc">M.Sc. (Chemistry)</p>
+          </div>
+
+          <div class="faculty-card">
+            <div class="faculty-img-wrap">
+               <img src="images/abhijeet.jpg" alt="Abhijeet Sir" loading="lazy">
+            </div>
+            <h4 class="faculty-name">Abhijeet Sir</h4>
+            <p class="faculty-desc">M.A. (Geography), B.Ed. <br>& B.Sc. (Biology)</p>
+          </div>
+
+          <div class="faculty-card">
+            <div class="faculty-img-wrap">
+               <img src="images/sikindra.jpg" alt="Sikindra Sir" loading="lazy">
+            </div>
+            <h4 class="faculty-name">Sikindra Sir</h4>
+            <p class="faculty-desc">M.A. (Hindi) <br>& B.Com</p>
+          </div>
+
+          <div class="faculty-card">
+            <div class="faculty-img-wrap">
+               <img src="images/lavkush.jpg" alt="Lavkush Kumar" loading="lazy">
+            </div>
+            <h4 class="faculty-name">Lavkush Kumar</h4>
+            <p class="faculty-desc">M.A. (English)</p>
+          </div>
+
+          <div class="faculty-card">
+            <div class="faculty-img-wrap">
+               <img src="images/madhurendra.jpg" alt="Madhurendra Kumar" loading="lazy">
+            </div>
+            <h4 class="faculty-name">Madhurendra Kumar</h4>
+            <p class="faculty-desc">M.Sc. (Chemistry)</p>
+          </div>
+
+        </div>
+      </div>
     </div>
   </section>
 
@@ -342,7 +467,6 @@
       </div>
       <div class="timings-grid">
 
-```
     <div class="timing-card">
       <div class="timing-header">
         <span class="timing-icon"><i class="fas fa-sun"></i></span>
@@ -413,7 +537,6 @@
     <span>Special Sunday revision classes & doubt-clearing sessions available. Contact us for a free trial class.</span>
   </div>
 </div>
-```
 
   </section>
 
@@ -428,28 +551,69 @@
       </div>
       <div class="gallery-grid">
         <div class="gallery-item gi-large">
-          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80" alt="Classroom session" loading="lazy" />
+          <img src="images/2.jpg" alt="Interactive Classes" loading="lazy" />
           <div class="gallery-overlay"><span>Interactive Classes</span></div>
         </div>
         <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=400&q=80" alt="Students studying" loading="lazy" />
+          <img src="images/3.jpg" alt="Focused Study" loading="lazy" />
           <div class="gallery-overlay"><span>Focused Study</span></div>
         </div>
         <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&q=80" alt="Mathematics on board" loading="lazy" />
+          <img src="images/4.jpg" alt="Board Sessions" loading="lazy" />
           <div class="gallery-overlay"><span>Board Sessions</span></div>
         </div>
         <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1532094349884-543559c79d2b?w=400&q=80" alt="Science lab" loading="lazy" />
+          <img src="images/5.jpg" alt="Science Concepts" loading="lazy" />
           <div class="gallery-overlay"><span>Science Concepts</span></div>
         </div>
         <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?w=400&q=80" alt="Group study" loading="lazy" />
+          <img src="images/6.jpg" alt="Group Learning" loading="lazy" />
           <div class="gallery-overlay"><span>Group Learning</span></div>
         </div>
         <div class="gallery-item gi-tall">
-          <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=400&q=80" alt="Teacher explaining" loading="lazy" />
+          <img src="images/7.jpg" alt="Expert Guidance" loading="lazy" />
           <div class="gallery-overlay"><span>Expert Guidance</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/9.jpg" alt="Classroom" loading="lazy" />
+          <div class="gallery-overlay"><span>Classroom</span></div>
+        </div>
+        <div class="gallery-item gi-large">
+          <img src="images/10.jpg" alt="Students" loading="lazy" />
+          <div class="gallery-overlay"><span>Students</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/11.jpg" alt="Mathematics" loading="lazy" />
+          <div class="gallery-overlay"><span>Mathematics</span></div>
+        </div>
+        <div class="gallery-item gi-tall">
+          <img src="images/12.jpg" alt="Campus" loading="lazy" />
+          <div class="gallery-overlay"><span>Campus</span></div>
+        </div>
+        <div class="gallery-item gi-large">
+          <img src="images/13.jpg" alt="Newton Coaching" loading="lazy" />
+          <div class="gallery-overlay"><span>Newton Coaching</span></div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="images/15.jpg" alt="Team Work" loading="lazy" />
+          <div class="gallery-overlay"><span>Team Work</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/16.jpg" alt="Discipline" loading="lazy" />
+          <div class="gallery-overlay"><span>Discipline</span></div>
+        </div>
+        <div class="gallery-item gi-large">
+          <img src="images/17.jpg" alt="Activities" loading="lazy" />
+          <div class="gallery-overlay"><span>Activities</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/18.jpg" alt="Achievers" loading="lazy" />
+          <div class="gallery-overlay"><span>Achievers</span></div>
+        </div>
+        <div class="gallery-item gi-tall">
+          <img src="images/19.jpg" alt="Exams" loading="lazy" />
+          <div class="gallery-overlay"><span>Exams</span></div>
         </div>
       </div>
     </div>
@@ -467,7 +631,6 @@
       <div class="testimonials-track-wrap">
         <div class="testimonials-track" id="testimonialsTrack">
 
-```
       <div class="testi-card">
         <div class="testi-quote">❝</div>
         <p class="testi-text">Newton Coaching Centre completely changed my approach to Mathematics. Sir's way of explaining complex topics using real-life examples made everything click. I scored 98/100 in board exams!</p>
@@ -541,7 +704,6 @@
     </div>
   </div>
 </div>
-```
 
   </section>
 
@@ -617,7 +779,7 @@
             <a href="#home" class="footer-brand">
               <span class="brand-icon">∑</span>
               <div class="brand-text">
-                <span class="brand-name">Newton</span>
+                <span class="brand-name">@Newton</span>
                 <span class="brand-sub">Coaching Centre</span>
               </div>
             </a>
@@ -635,7 +797,7 @@
               <li><a href="#home">Home</a></li>
               <li><a href="#about">About Us</a></li>
               <li><a href="#courses">Courses</a></li>
-              <li><a href="#teachers">Director</a></li>
+              <li><a href="#teachers">Faculty</a></li>
               <li><a href="#timings">Batch Timings</a></li>
               <li><a href="#contact">Contact</a></li>
             </ul>
@@ -671,7 +833,8 @@
     <div class="footer-bottom">
       <div class="container">
         <p>© 2024 Newton Coaching Centre. All Rights Reserved. | Dhaka, East Champaran</p>
-        <p class="footer-credit">Wizard of Mathematics Since 2009 · Est. by Er. Surendra Kumar</p>
+        <p class="footer-credit" style="margin-top: 8px;">Developed by <a href="https://www.zetawa.com/" target="_blank" style="color: var(--gold); text-decoration: underline; font-weight: 600;">ZETAWA DARK PRIVATE LIMITED.</a></p>
+
       </div>
     </div>
   </footer>
@@ -686,11 +849,12 @@
 
   <!-- ══════════════════════ BACK TO TOP ══════════════════════ -->
 
+
   <button class="back-to-top" id="backToTop" aria-label="Back to top">
     <i class="fas fa-chevron-up"></i>
   </button>
 
-  <script src="script.js"></script>
+  <script src="script"></script>
 
 </body>
 </html>
