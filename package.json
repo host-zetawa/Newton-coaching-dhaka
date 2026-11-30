@@ -1,0 +1,22 @@
+{
+  "name": "newton-coaching-dhaka",
+  "version": "1.0.0",
+  "description": "Newton Coaching Centre - Wizard of Mathematics in Dhaka",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'No build step required for static site'",
+    "test": "echo 'No tests configured'"
+  },
+  "keywords": [
+    "coaching",
+    "mathematics",
+    "education",
+    "dhaka"
+  ],
+  "author": "Newton Coaching Centre",
+  "license": "MIT",
+  "dependencies": {
+    "@vercel/speed-insights": "^1.0.12"
+  }
+}
