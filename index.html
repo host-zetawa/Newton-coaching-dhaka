@@ -21,7 +21,7 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
 
@@ -37,12 +37,17 @@
         </div>
       </a>
       <nav class="nav-links" id="navLinks">
+        <button class="nav-close" id="navClose" type="button" aria-label="Close menu">
+          <i class="fas fa-times"></i>
+        </button>
         <a href="#home" class="nav-link active">Home</a>
         <a href="#about" class="nav-link">About</a>
+        <a href="#branches" class="nav-link">Branches</a>
         <a href="#courses" class="nav-link">Courses</a>
         <a href="#teachers" class="nav-link">Faculty</a>
         <a href="#timings" class="nav-link">Batches</a>
         <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#testimonials" class="nav-link">Reviews</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
       <a href="tel:9852442467" class="nav-cta">
@@ -212,7 +217,7 @@
           <div class="es-tag">Digital Assessment Partner</div>
           <h2 class="es-title">Monthly Online Exams powered by <span>ExamSaaS</span></h2>
           <p class="es-desc">We evaluate our students through regular monthly tests on the enterprise-grade ExamSaaS platform. Get detailed performance analytics, track your growth, and prepare for competitive exams on a state-of-the-art interface.</p>
-          <a href="https://examsaas.in/" target="_blank" class="es-btn">Explore ExamSaaS <i class="fas fa-external-link-alt"></i></a>
+          <a href="https://examsaas.com/" target="_blank" rel="noopener" class="es-btn">Explore ExamSaaS <i class="fas fa-external-link-alt"></i></a>
         </div>
         <div class="es-visual">
           <div class="es-mockup">
@@ -456,6 +461,45 @@
     </div>
   </section>
 
+  <!-- ══════════════════════ BRANCHES ══════════════════════ -->
+
+  <section class="branches" id="branches">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Locations</span>
+        <h2 class="section-title">Newton Branches</h2>
+        <p class="section-sub">Find a Newton Coaching Centre near you</p>
+      </div>
+      <div class="branches-grid">
+        <article class="branch-card branch-card-primary">
+          <div class="branch-icon"><i class="fas fa-location-dot"></i></div>
+          <div class="branch-status"><span></span> Main Branch</div>
+          <h3>Dhaka Branch</h3>
+          <p class="branch-address"><i class="fas fa-map-marker-alt"></i> Dhaka, East Champaran, Bihar</p>
+          <ul class="branch-details">
+            <li><i class="fas fa-phone-alt"></i><span>Phone</span><strong>+91 98524 42467</strong></li>
+            <li><i class="fas fa-clock"></i><span>Timings</span><strong>Mon–Sat, 6 AM–8 PM</strong></li>
+            <li><i class="fas fa-graduation-cap"></i><span>Classes</span><strong>Class 9 to B.Sc</strong></li>
+          </ul>
+          <a href="tel:9852442467" class="branch-btn">Call This Branch <i class="fas fa-arrow-right"></i></a>
+        </article>
+
+        <article class="branch-card">
+          <div class="branch-icon"><i class="fas fa-building"></i></div>
+          <div class="branch-status"><span></span> Coming Soon</div>
+          <h3>Patna Branch</h3>
+          <p class="branch-address"><i class="fas fa-map-marker-alt"></i> Fraser Road, Patna, Bihar</p>
+          <ul class="branch-details">
+            <li><i class="fas fa-phone-alt"></i><span>Phone</span><strong>+91 98765 43210</strong></li>
+            <li><i class="fas fa-clock"></i><span>Timings</span><strong>Mon–Sat, 7 AM–7 PM</strong></li>
+            <li><i class="fas fa-graduation-cap"></i><span>Classes</span><strong>Class 10 to 12</strong></li>
+          </ul>
+          <a href="patna.html" class="branch-btn" id="patnaBranchLink">Details <i class="fas fa-arrow-up-right"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ══════════════════════ TIMINGS ══════════════════════ -->
 
   <section class="timings" id="timings">
@@ -549,72 +593,28 @@
         <h2 class="section-title">Our Gallery</h2>
         <p class="section-sub">Glimpses from our classrooms, events, and celebrations</p>
       </div>
-      <div class="gallery-grid">
-        <div class="gallery-item gi-large">
-          <img src="images/2.jpg" alt="Interactive Classes" loading="lazy" />
-          <div class="gallery-overlay"><span>Interactive Classes</span></div>
+      <div class="gallery-slider" id="gallerySlider" role="region" aria-label="Newton Coaching Centre photo gallery" aria-live="polite">
+        <div class="gallery-track" id="galleryTrack">
+          <div class="gallery-slide active"><img src="images/2.jpg" alt="Interactive Classes at Newton Coaching Centre" loading="lazy" /><div class="gallery-caption">Interactive Classes</div></div>
+          <div class="gallery-slide"><img src="images/3.jpg" alt="Focused study session" loading="lazy" /><div class="gallery-caption">Focused Study</div></div>
+          <div class="gallery-slide"><img src="images/4.jpg" alt="Board examination preparation session" loading="lazy" /><div class="gallery-caption">Board Sessions</div></div>
+          <div class="gallery-slide"><img src="images/5.jpg" alt="Science concept lesson" loading="lazy" /><div class="gallery-caption">Science Concepts</div></div>
+          <div class="gallery-slide"><img src="images/6.jpg" alt="Students learning together" loading="lazy" /><div class="gallery-caption">Group Learning</div></div>
+          <div class="gallery-slide"><img src="images/7.jpg" alt="Expert guidance by faculty" loading="lazy" /><div class="gallery-caption">Expert Guidance</div></div>
+          <div class="gallery-slide"><img src="images/9.jpg" alt="Newton Coaching classroom" loading="lazy" /><div class="gallery-caption">Classroom</div></div>
+          <div class="gallery-slide"><img src="images/10.jpg" alt="Newton Coaching students" loading="lazy" /><div class="gallery-caption">Students</div></div>
+          <div class="gallery-slide"><img src="images/11.jpg" alt="Mathematics class" loading="lazy" /><div class="gallery-caption">Mathematics</div></div>
+          <div class="gallery-slide"><img src="images/12.jpg" alt="Newton Coaching campus" loading="lazy" /><div class="gallery-caption">Campus</div></div>
+          <div class="gallery-slide"><img src="images/13.jpg" alt="Newton Coaching Centre activity" loading="lazy" /><div class="gallery-caption">Newton Coaching</div></div>
+          <div class="gallery-slide"><img src="images/15.jpg" alt="Students working as a team" loading="lazy" /><div class="gallery-caption">Team Work</div></div>
+          <div class="gallery-slide"><img src="images/16.jpg" alt="Disciplined classroom environment" loading="lazy" /><div class="gallery-caption">Discipline</div></div>
+          <div class="gallery-slide"><img src="images/17.jpg" alt="Newton Coaching activities" loading="lazy" /><div class="gallery-caption">Activities</div></div>
+          <div class="gallery-slide"><img src="images/18.jpg" alt="Newton Coaching achievers" loading="lazy" /><div class="gallery-caption">Achievers</div></div>
+          <div class="gallery-slide"><img src="images/19.jpg" alt="Examination preparation" loading="lazy" /><div class="gallery-caption">Exams</div></div>
         </div>
-        <div class="gallery-item">
-          <img src="images/3.jpg" alt="Focused Study" loading="lazy" />
-          <div class="gallery-overlay"><span>Focused Study</span></div>
-        </div>
-        <div class="gallery-item">
-          <img src="images/4.jpg" alt="Board Sessions" loading="lazy" />
-          <div class="gallery-overlay"><span>Board Sessions</span></div>
-        </div>
-        <div class="gallery-item">
-          <img src="images/5.jpg" alt="Science Concepts" loading="lazy" />
-          <div class="gallery-overlay"><span>Science Concepts</span></div>
-        </div>
-        <div class="gallery-item">
-          <img src="images/6.jpg" alt="Group Learning" loading="lazy" />
-          <div class="gallery-overlay"><span>Group Learning</span></div>
-        </div>
-        <div class="gallery-item gi-tall">
-          <img src="images/7.jpg" alt="Expert Guidance" loading="lazy" />
-          <div class="gallery-overlay"><span>Expert Guidance</span></div>
-        </div>
-        <div class="gallery-item">
-          <img src="images/9.jpg" alt="Classroom" loading="lazy" />
-          <div class="gallery-overlay"><span>Classroom</span></div>
-        </div>
-        <div class="gallery-item gi-large">
-          <img src="images/10.jpg" alt="Students" loading="lazy" />
-          <div class="gallery-overlay"><span>Students</span></div>
-        </div>
-        <div class="gallery-item">
-          <img src="images/11.jpg" alt="Mathematics" loading="lazy" />
-          <div class="gallery-overlay"><span>Mathematics</span></div>
-        </div>
-        <div class="gallery-item gi-tall">
-          <img src="images/12.jpg" alt="Campus" loading="lazy" />
-          <div class="gallery-overlay"><span>Campus</span></div>
-        </div>
-        <div class="gallery-item gi-large">
-          <img src="images/13.jpg" alt="Newton Coaching" loading="lazy" />
-          <div class="gallery-overlay"><span>Newton Coaching</span></div>
-        </div>
-
-        <div class="gallery-item">
-          <img src="images/15.jpg" alt="Team Work" loading="lazy" />
-          <div class="gallery-overlay"><span>Team Work</span></div>
-        </div>
-        <div class="gallery-item">
-          <img src="images/16.jpg" alt="Discipline" loading="lazy" />
-          <div class="gallery-overlay"><span>Discipline</span></div>
-        </div>
-        <div class="gallery-item gi-large">
-          <img src="images/17.jpg" alt="Activities" loading="lazy" />
-          <div class="gallery-overlay"><span>Activities</span></div>
-        </div>
-        <div class="gallery-item">
-          <img src="images/18.jpg" alt="Achievers" loading="lazy" />
-          <div class="gallery-overlay"><span>Achievers</span></div>
-        </div>
-        <div class="gallery-item gi-tall">
-          <img src="images/19.jpg" alt="Exams" loading="lazy" />
-          <div class="gallery-overlay"><span>Exams</span></div>
-        </div>
+        <button class="gallery-control gallery-prev" id="galleryPrev" type="button" aria-label="Previous gallery image"><i class="fas fa-chevron-left"></i></button>
+        <button class="gallery-control gallery-next" id="galleryNext" type="button" aria-label="Next gallery image"><i class="fas fa-chevron-right"></i></button>
+        <div class="gallery-dots" id="galleryDots" aria-label="Choose gallery image"></div>
       </div>
     </div>
   </section>
@@ -723,7 +723,7 @@
             <div class="cc-body">
               <h4>Call Us</h4>
               <a href="tel:9852442467" class="cc-link">+91 98524 42467</a>
-              <a href="tel:9508596363" class="cc-link">+91 90978 07585</a>
+              <a href="tel:9097807585" class="cc-link">+91 90978 07585</a>
             </div>
           </div>
           <div class="contact-card cc-whatsapp">
@@ -738,9 +738,18 @@
             <div class="cc-icon"><i class="fas fa-map-marker-alt"></i></div>
             <div class="cc-body">
               <h4>Our Address</h4>
-              <p>Motihari Road, In Front of Old Petrol Pump,<br>
-              Dhaka, East Champaran – 845418<br>
-              Bihar, India</p>
+              <a href="https://maps.google.com/?q=Motihari+Road+Dhaka+East+Champaran+Bihar+845418+India" target="_blank" rel="noopener noreferrer" class="cc-link">
+                Motihari Road, In Front of Old Petrol Pump,<br>
+                Dhaka, East Champaran – 845418<br>
+                Bihar, India
+              </a>
+            </div>
+          </div>
+          <div class="contact-card cc-email">
+            <div class="cc-icon"><i class="fas fa-envelope"></i></div>
+            <div class="cc-body">
+              <h4>Email Us</h4>
+              <a href="mailto:newtoncoachingdhaka@gmail.com" class="cc-link">newtoncoachingdhaka@gmail.com</a>
             </div>
           </div>
           <div class="contact-card cc-hours">
@@ -798,8 +807,8 @@
               <li><a href="#about">About Us</a></li>
               <li><a href="#courses">Courses</a></li>
               <li><a href="#teachers">Faculty</a></li>
-              <li><a href="#timings">Batch Timings</a></li>
-              <li><a href="#contact">Contact</a></li>
+              <li><a href="#timings">Contact</a></li>
+              <li><a href="#contact">Get In Touch</a></li>
             </ul>
           </div>
           <div class="footer-courses-col">
@@ -820,11 +829,11 @@
             </div>
             <div class="footer-contact-item">
               <i class="fas fa-phone-alt"></i>
-              <a href="tel:9508596363">+91 90978 07585</a>
+              <a href="tel:9097807585">+91 90978 07585</a>
             </div>
             <div class="footer-contact-item">
               <i class="fas fa-map-marker-alt"></i>
-              <span>Motihari Road, Dhaka,<br>East Champaran – 845418</span>
+              <a href="https://maps.google.com/?q=Motihari+Road+Dhaka+East+Champaran+Bihar+845418+India" target="_blank" rel="noopener noreferrer">Motihari Road, Dhaka,<br>East Champaran – 845418</a>
             </div>
           </div>
         </div>
@@ -854,7 +863,7 @@
     <i class="fas fa-chevron-up"></i>
   </button>
 
-  <script src="script"></script>
+  <script src="script.js"></script>
 
 </body>
 </html>

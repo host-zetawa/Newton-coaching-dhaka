@@ -33,24 +33,69 @@ window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
 /* ─── Mobile hamburger menu ─── */
-const hamburger   = document.getElementById('hamburger');
-const navLinksEl  = document.getElementById('navLinks');
+const hamburger = document.getElementById('hamburger');
+const navLinksEl = document.getElementById('navLinks');
+const navClose = document.getElementById('navClose');
 
 if (hamburger && navLinksEl) {
+  const menuBackdrop = document.createElement('div');
+  menuBackdrop.className = 'menu-backdrop';
+  menuBackdrop.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(menuBackdrop);
+
+  const setMenuState = (isOpen) => {
+    hamburger.classList.toggle('open', isOpen);
+    navLinksEl.classList.toggle('open', isOpen);
+    menuBackdrop.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+    navLinksEl.setAttribute('aria-hidden', String(!isOpen && window.innerWidth <= 768));
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  };
+
+  hamburger.setAttribute('aria-controls', 'navLinks');
+  hamburger.setAttribute('aria-expanded', 'false');
+
   hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    navLinksEl.classList.toggle('open');
-    document.body.style.overflow = navLinksEl.classList.contains('open') ? 'hidden' : '';
+    setMenuState(!navLinksEl.classList.contains('open'));
   });
 
-  // Close menu on link click
+  if (navClose) {
+    navClose.addEventListener('click', () => setMenuState(false));
+  }
+
+  menuBackdrop.addEventListener('click', () => setMenuState(false));
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navLinksEl.classList.contains('open')) {
+      setMenuState(false);
+      hamburger.focus();
+    }
+  });
+
   navLinksEl.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      navLinksEl.classList.remove('open');
-      document.body.style.overflow = '';
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      const targetId = link.getAttribute('href');
+      const target = targetId ? document.querySelector(targetId) : null;
+
+      setMenuState(false);
+
+      if (target) {
+        history.pushState(null, '', targetId);
+        window.setTimeout(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 180);
+      }
     });
   });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768 && navLinksEl.classList.contains('open')) {
+      setMenuState(false);
+    }
+  });
+
+  setMenuState(false);
 }
 
 /* ─── Back To Top Click ─── */
@@ -164,8 +209,74 @@ buildDots();
 
 }
 
+/* ─── Gallery Slideshow ─── */
+const galleryTrack = document.getElementById('galleryTrack');
+const gallerySlider = document.getElementById('gallerySlider');
+const galleryDots = document.getElementById('galleryDots');
+const galleryPrev = document.getElementById('galleryPrev');
+const galleryNext = document.getElementById('galleryNext');
+
+if (galleryTrack && gallerySlider) {
+  const slides = Array.from(galleryTrack.querySelectorAll('.gallery-slide'));
+  let galleryIndex = 0;
+  let galleryTimer;
+  let galleryTouchStart = 0;
+
+  const dots = slides.map((slide, index) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'gallery-dot' + (index === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `Show gallery image ${index + 1}`);
+    dot.addEventListener('click', () => showGallerySlide(index, true));
+    galleryDots.appendChild(dot);
+    return dot;
+  });
+
+  function showGallerySlide(index, resetTimer = false) {
+    galleryIndex = (index + slides.length) % slides.length;
+    galleryTrack.style.transform = `translateX(-${galleryIndex * 100}%)`;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === galleryIndex);
+      slide.setAttribute('aria-hidden', i === galleryIndex ? 'false' : 'true');
+    });
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === galleryIndex));
+
+    if (resetTimer) startGalleryAutoplay();
+  }
+
+  function startGalleryAutoplay() {
+    clearInterval(galleryTimer);
+    galleryTimer = setInterval(() => showGallerySlide(galleryIndex + 1), 4500);
+  }
+
+  galleryPrev.addEventListener('click', () => showGallerySlide(galleryIndex - 1, true));
+  galleryNext.addEventListener('click', () => showGallerySlide(galleryIndex + 1, true));
+
+  gallerySlider.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') showGallerySlide(galleryIndex - 1, true);
+    if (event.key === 'ArrowRight') showGallerySlide(galleryIndex + 1, true);
+  });
+  gallerySlider.tabIndex = 0;
+
+  gallerySlider.addEventListener('mouseenter', () => clearInterval(galleryTimer));
+  gallerySlider.addEventListener('mouseleave', startGalleryAutoplay);
+  gallerySlider.addEventListener('focusin', () => clearInterval(galleryTimer));
+  gallerySlider.addEventListener('focusout', startGalleryAutoplay);
+
+  gallerySlider.addEventListener('touchstart', event => {
+    galleryTouchStart = event.changedTouches[0].clientX;
+  }, { passive: true });
+  gallerySlider.addEventListener('touchend', event => {
+    const distance = galleryTouchStart - event.changedTouches[0].clientX;
+    if (Math.abs(distance) > 40) showGallerySlide(galleryIndex + (distance > 0 ? 1 : -1), true);
+  }, { passive: true });
+
+  showGallerySlide(0);
+  startGalleryAutoplay();
+}
+
 /* ─── Smooth scroll for all anchor links ─── */
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+document.querySelectorAll('a[href^="#"]:not(.nav-link)').forEach(anchor => {
 anchor.addEventListener('click', e => {
 const target = document.querySelector(anchor.getAttribute('href'));
 if (target) {
@@ -200,5 +311,36 @@ if (start >= num) clearInterval(timer);
 
 const heroStats = document.querySelector('.hero-stats');
 if (heroStats) statsObserver.observe(heroStats);
+
+/* ─── Close menu on outside click/tap ─── */
+document.addEventListener('pointerdown', event => {
+  if (!navLinksEl.classList.contains('open')) return;
+  if (!navLinksEl.contains(event.target) && !hamburger.contains(event.target)) {
+    setMenuState(false);
+  }
+});
+
+/* ─── Patna branch entry and back control ─── */
+const patnaBranchLink = document.getElementByById('patnaBranchLink');
+if (patnaBranchLink) {
+  patnaBranchLink.addEventListener('click', () => {
+    sessionStorage.setItem('newtonPatnaReturnUrl', `${window.location.pathname}#branches`);
+  });
+}
+
+const patnaBackBtn = document.getElementById('patnaBackBtn');
+if (patnaBackBtn) {
+  patnaBackBtn.addEventListener('click', event => {
+    event.preventDefault();
+    const returnUrl = sessionStorage.getItem('newtonPatnaReturnUrl');
+    sessionStorage.removeItem('newtonPatnaReturnUrl');
+
+    if (returnUrl && document.referrer && new URL(document.referrer).origin === window.location.origin) {
+      window.history.back();
+    } else {
+      window.location.href = 'index.html#branches';
+    }
+  });
+}
 
 });
